@@ -1,0 +1,153 @@
+package com.mycompany.quick_chart;
+
+import java.util.Scanner;
+
+public class Quick_chart {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("=== QuickChat Registration ===");
+        System.out.print("Enter first name: ");
+        String firstName = scanner.nextLine();
+
+        System.out.print("Enter last name: ");
+        String lastName = scanner.nextLine();
+
+        System.out.print("Create username: ");
+        String username = scanner.nextLine();
+
+        System.out.print("Create password: ");
+        String password = scanner.nextLine();
+
+        System.out.print("Enter cell phone number (+27...): ");
+        String cellPhoneNumber = scanner.nextLine();
+
+        Login login = new Login(firstName, lastName, username, password, cellPhoneNumber);
+        String registrationStatus = login.registerUser();
+        System.out.println(registrationStatus);
+
+        if (!registrationStatus.equals("User registered successfully.")) {
+            scanner.close();
+            return;
+        }
+
+        System.out.println("\n=== QuickChat Login ===");
+        System.out.print("Enter username: ");
+        String loginUsername = scanner.nextLine();
+
+        System.out.print("Enter password: ");
+        String loginPassword = scanner.nextLine();
+
+        boolean loginSuccessful = login.loginUser(loginUsername, loginPassword);
+        System.out.println(login.returnLoginStatus(loginSuccessful));
+
+        if (loginSuccessful) {
+            showMessagingMenu(scanner);
+        }
+
+        scanner.close();
+    }
+
+    public static void showMessagingMenu(Scanner scan) {
+        System.out.println("\n=== Welcome to QuickChat! ===");
+
+        System.out.print("How many messages do you want to send today? ");
+        int numMessages = readInt(scan);
+        Message[] messages = new Message[numMessages];
+
+        boolean running = true;
+
+        while (running) {
+            System.out.println("\n=== QuickChat Menu ===");
+            System.out.println("1. Send Messages");
+            System.out.println("2. Show recently sent messages");
+            System.out.println("3. Quit");
+            System.out.print("Choose an option: ");
+
+            int choice = readInt(scan);
+
+            if (choice == 1) {
+                sendMessages(scan, messages);
+                printSummary(numMessages);
+            } else if (choice == 2) {
+                showRecentMessages(messages);
+            } else if (choice == 3) {
+                System.out.println("Goodbye! Thanks for using QuickChat.");
+                running = false;
+            } else {
+                System.out.println("Invalid option. Please choose 1, 2, or 3.");
+            }
+        }
+    }
+
+    private static void sendMessages(Scanner scan, Message[] messages) {
+        for (int i = 0; i < messages.length; i++) {
+            System.out.println("\nMessage " + (i + 1) + " of " + messages.length);
+
+            System.out.print("Enter recipient phone number (+27...): ");
+            String recipient = scan.nextLine();
+
+            System.out.print("Enter your message (max 250 chars): ");
+            String messageText = scan.nextLine();
+
+            Message msg = new Message(i + 1, recipient, messageText);
+
+            if (!msg.checkMessageLength()) {
+                System.out.println("Message too long. Skipping this message.");
+                continue;
+            }
+
+            String phoneCheck = msg.checkRecipientCell();
+            System.out.println(phoneCheck);
+
+            if (!phoneCheck.equals("Cell phone number successfully captured.")) {
+                System.out.println("Message rejected because the phone number is invalid.");
+                continue;
+            }
+
+            String sendResult = msg.sentMessage(scan);
+            System.out.println(sendResult);
+
+            if (sendResult.equals("Message successfully sent.") || sendResult.equals("Message successfully stored.")) {
+                messages[i] = msg;
+                System.out.println("\n" + msg.printMessage());
+            }
+        }
+    }
+
+    private static void showRecentMessages(Message[] messages) {
+        boolean foundMessage = false;
+
+        System.out.println("\n=== Recently Sent or Stored Messages ===");
+        for (Message message : messages) {
+            if (message != null) {
+                foundMessage = true;
+                System.out.println("\n" + message.printMessage());
+            }
+        }
+
+        if (!foundMessage) {
+            System.out.println("No messages have been sent or stored yet.");
+        }
+    }
+
+    private static void printSummary(int numMessages) {
+        System.out.println("\n" + "=".repeat(50));
+        System.out.println("FINAL SUMMARY");
+        System.out.println("Total messages successfully sent: " + Message.returnTotalMessages());
+        System.out.println("Total message slots processed: " + numMessages);
+        System.out.println("=".repeat(50));
+    }
+
+    private static int readInt(Scanner scan) {
+        while (!scan.hasNextInt()) {
+            System.out.print("Please enter a valid number: ");
+            scan.nextLine();
+        }
+
+        int number = scan.nextInt();
+        scan.nextLine();
+        return number;
+    }
+}
