@@ -129,18 +129,20 @@ public class Quick_chart {
     }
 
     private static void showRecentMessages(Message[] messages) {
-        boolean foundMessage = false;
+        int messageCount = 0;
 
         System.out.println("\n=== Recently Sent or Stored Messages ===");
         for (Message message : messages) {
             if (message != null) {
-                foundMessage = true;
+                messageCount++;
                 System.out.println("\n" + message.printMessage());
             }
         }
 
-        if (!foundMessage) {
+        if (messageCount == 0) {
             System.out.println("No messages have been sent or stored yet.");
+        } else {
+            System.out.println("\nDisplayed messages: " + messageCount);
         }
     }
 
