@@ -53,7 +53,7 @@ public class Quick_chart {
         System.out.println("\n=== Welcome to QuickChat! ===");
 
         System.out.print("How many messages do you want to send today? ");
-        int numMessages = readInt(scan);
+        int numMessages = readPositiveInt(scan);
         Message[] messages = new Message[numMessages];
 
         boolean running = true;
@@ -148,6 +148,17 @@ public class Quick_chart {
 
         int number = scan.nextInt();
         scan.nextLine();
+        return number;
+    }
+
+    private static int readPositiveInt(Scanner scan) {
+        int number = readInt(scan);
+
+        while (number <= 0) {
+            System.out.print("Please enter a number greater than 0: ");
+            number = readInt(scan);
+        }
+
         return number;
     }
 }
