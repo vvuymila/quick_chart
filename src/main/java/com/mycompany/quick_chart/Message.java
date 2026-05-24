@@ -7,6 +7,8 @@ import java.util.Scanner;
 
 public class Message {
 
+    private static final int MAX_MESSAGE_LENGTH = 250;
+    private static final String SOUTH_AFRICAN_PHONE_PATTERN = "\\+27\\d{9}";
     private static int totalMessagesSent = 0;
 
     private final String messageID;
@@ -24,18 +26,18 @@ public class Message {
     }
 
     public boolean checkMessageLength() {
-        if (messageText.length() <= 250) {
+        if (messageText.length() <= MAX_MESSAGE_LENGTH) {
             System.out.println("Message ready to send.");
             return true;
         }
 
-        int excess = messageText.length() - 250;
-        System.out.println("Message exceeds 250 characters by " + excess + ". Please reduce the size.");
+        int excess = messageText.length() - MAX_MESSAGE_LENGTH;
+        System.out.println("Message exceeds " + MAX_MESSAGE_LENGTH + " characters by " + excess + ". Please reduce the size.");
         return false;
     }
 
     public String checkRecipientCell() {
-        if (recipient.matches("\\+27\\d{9}")) {
+        if (recipient.matches(SOUTH_AFRICAN_PHONE_PATTERN)) {
             return "Cell phone number successfully captured.";
         }
 
