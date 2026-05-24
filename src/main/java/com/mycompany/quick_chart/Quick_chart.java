@@ -75,9 +75,15 @@ public class Quick_chart {
     }
 
     private static int sendMessages(Scanner scan, Message[] messages) {
+        int startIndex = findNextOpenMessageSlot(messages);
         int processedMessages = 0;
 
-        for (int i = 0; i < messages.length; i++) {
+        if (startIndex == messages.length) {
+            System.out.println("All requested message slots have already been used.");
+            return processedMessages;
+        }
+
+        for (int i = startIndex; i < messages.length; i++) {
             System.out.println("\nMessage " + (i + 1) + " of " + messages.length);
 
             String recipient = readNonBlank(scan, "Enter recipient phone number (+27...): ");
@@ -110,6 +116,16 @@ public class Quick_chart {
         }
 
         return processedMessages;
+    }
+
+    private static int findNextOpenMessageSlot(Message[] messages) {
+        for (int i = 0; i < messages.length; i++) {
+            if (messages[i] == null) {
+                return i;
+            }
+        }
+
+        return messages.length;
     }
 
     private static void showRecentMessages(Message[] messages) {
