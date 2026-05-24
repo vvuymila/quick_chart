@@ -80,17 +80,18 @@ public class Message {
     }
 
     public void storeMessage() {
-        String jsonContent = "{\n"
-                + "  \"messageID\": \"" + escapeJson(messageID) + "\",\n"
-                + "  \"messageNumber\": " + messageNumber + ",\n"
-                + "  \"recipient\": \"" + escapeJson(recipient) + "\",\n"
-                + "  \"messageText\": \"" + escapeJson(messageText) + "\",\n"
-                + "  \"messageHash\": \"" + escapeJson(messageHash) + "\"\n"
-                + "},\n";
+        String jsonContent = "{"
+                + "\"messageID\":\"" + escapeJson(messageID) + "\","
+                + "\"messageNumber\":" + messageNumber + ","
+                + "\"recipient\":\"" + escapeJson(recipient) + "\","
+                + "\"messageText\":\"" + escapeJson(messageText) + "\","
+                + "\"messageHash\":\"" + escapeJson(messageHash) + "\","
+                + "\"status\":\"Stored\""
+                + "}\n";
 
-        try (FileWriter writer = new FileWriter("messages.json", true)) {
+        try (FileWriter writer = new FileWriter("messages.jsonl", true)) {
             writer.write(jsonContent);
-            System.out.println("Message stored to messages.json");
+            System.out.println("Message stored to messages.jsonl");
         } catch (IOException e) {
             System.out.println("Error storing message: " + e.getMessage());
         }

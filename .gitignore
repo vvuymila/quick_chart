@@ -1,3 +1,4 @@
 target/
 messages.json
+messages.jsonl
 *.class
