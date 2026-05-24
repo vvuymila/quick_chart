@@ -8,20 +8,15 @@ public class Quick_chart {
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("=== QuickChat Registration ===");
-        System.out.print("Enter first name: ");
-        String firstName = scanner.nextLine();
+        String firstName = readNonBlank(scanner, "Enter first name: ");
 
-        System.out.print("Enter last name: ");
-        String lastName = scanner.nextLine();
+        String lastName = readNonBlank(scanner, "Enter last name: ");
 
-        System.out.print("Create username: ");
-        String username = scanner.nextLine();
+        String username = readNonBlank(scanner, "Create username: ");
 
-        System.out.print("Create password: ");
-        String password = scanner.nextLine();
+        String password = readNonBlank(scanner, "Create password: ");
 
-        System.out.print("Enter cell phone number (+27...): ");
-        String cellPhoneNumber = scanner.nextLine();
+        String cellPhoneNumber = readNonBlank(scanner, "Enter cell phone number (+27...): ");
 
         Login login = new Login(firstName, lastName, username, password, cellPhoneNumber);
         String registrationStatus = login.registerUser();
@@ -33,11 +28,9 @@ public class Quick_chart {
         }
 
         System.out.println("\n=== QuickChat Login ===");
-        System.out.print("Enter username: ");
-        String loginUsername = scanner.nextLine();
+        String loginUsername = readNonBlank(scanner, "Enter username: ");
 
-        System.out.print("Enter password: ");
-        String loginPassword = scanner.nextLine();
+        String loginPassword = readNonBlank(scanner, "Enter password: ");
 
         boolean loginSuccessful = login.loginUser(loginUsername, loginPassword);
         System.out.println(login.returnLoginStatus(loginSuccessful));
@@ -85,11 +78,9 @@ public class Quick_chart {
         for (int i = 0; i < messages.length; i++) {
             System.out.println("\nMessage " + (i + 1) + " of " + messages.length);
 
-            System.out.print("Enter recipient phone number (+27...): ");
-            String recipient = scan.nextLine();
+            String recipient = readNonBlank(scan, "Enter recipient phone number (+27...): ");
 
-            System.out.print("Enter your message (max 250 chars): ");
-            String messageText = scan.nextLine();
+            String messageText = readNonBlank(scan, "Enter your message (max 250 chars): ");
 
             Message msg = new Message(i + 1, recipient, messageText);
 
@@ -160,5 +151,17 @@ public class Quick_chart {
         }
 
         return number;
+    }
+
+    private static String readNonBlank(Scanner scan, String prompt) {
+        System.out.print(prompt);
+        String value = scan.nextLine().trim();
+
+        while (value.isBlank()) {
+            System.out.print("This field cannot be empty. " + prompt);
+            value = scan.nextLine().trim();
+        }
+
+        return value;
     }
 }
