@@ -61,8 +61,8 @@ public class Quick_chart {
             int choice = readInt(scan);
 
             if (choice == 1) {
-                sendMessages(scan, messages);
-                printSummary(numMessages);
+                int processedMessages = sendMessages(scan, messages);
+                printSummary(numMessages, processedMessages);
             } else if (choice == 2) {
                 showRecentMessages(messages);
             } else if (choice == 3) {
@@ -74,7 +74,9 @@ public class Quick_chart {
         }
     }
 
-    private static void sendMessages(Scanner scan, Message[] messages) {
+    private static int sendMessages(Scanner scan, Message[] messages) {
+        int processedMessages = 0;
+
         for (int i = 0; i < messages.length; i++) {
             System.out.println("\nMessage " + (i + 1) + " of " + messages.length);
 
@@ -102,9 +104,12 @@ public class Quick_chart {
 
             if (sendResult.equals(Message.SENT) || sendResult.equals(Message.STORED)) {
                 messages[i] = msg;
+                processedMessages++;
                 System.out.println("\n" + msg.printMessage());
             }
         }
+
+        return processedMessages;
     }
 
     private static void showRecentMessages(Message[] messages) {
@@ -123,11 +128,12 @@ public class Quick_chart {
         }
     }
 
-    private static void printSummary(int numMessages) {
+    private static void printSummary(int numMessages, int processedMessages) {
         System.out.println("\n" + "=".repeat(50));
         System.out.println("FINAL SUMMARY");
         System.out.println("Total messages successfully sent: " + Message.returnTotalMessages());
-        System.out.println("Total message slots processed: " + numMessages);
+        System.out.println("Total messages sent or stored: " + processedMessages);
+        System.out.println("Total message slots requested: " + numMessages);
         System.out.println("=".repeat(50));
     }
 
