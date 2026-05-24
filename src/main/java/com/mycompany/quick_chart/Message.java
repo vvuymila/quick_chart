@@ -20,6 +20,7 @@ public class Message {
     private final String recipient;
     private final String messageText;
     private final String messageHash;
+    private String deliveryStatus;
 
     public Message(int messageNumber, String recipient, String messageText) {
         this.messageNumber = messageNumber;
@@ -27,6 +28,7 @@ public class Message {
         this.messageText = messageText;
         this.messageID = generateMessageID();
         this.messageHash = createMessageHash();
+        this.deliveryStatus = "Created";
     }
 
     public boolean checkMessageLength() {
@@ -59,15 +61,18 @@ public class Message {
 
         if (choice == 1) {
             totalMessagesSent++;
+            deliveryStatus = "Sent";
             return SENT;
         }
 
         if (choice == 0) {
+            deliveryStatus = "Deleted";
             return "Message deleted.";
         }
 
         if (choice == 3) {
             storeMessage();
+            deliveryStatus = "Stored";
             return STORED;
         }
 
@@ -94,6 +99,7 @@ public class Message {
     public String printMessage() {
         return "Message ID: " + messageID
                 + "\nMessage Hash: " + messageHash
+                + "\nStatus: " + deliveryStatus
                 + "\nRecipient: " + recipient
                 + "\nMessage: " + messageText;
     }
