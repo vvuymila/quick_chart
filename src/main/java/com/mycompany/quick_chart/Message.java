@@ -7,6 +7,10 @@ import java.util.Scanner;
 
 public class Message {
 
+    public static final String RECIPIENT_CAPTURED = "Cell phone number successfully captured.";
+    public static final String SENT = "Message successfully sent.";
+    public static final String STORED = "Message successfully stored.";
+
     private static final int MAX_MESSAGE_LENGTH = 250;
     private static final String SOUTH_AFRICAN_PHONE_PATTERN = "\\+27\\d{9}";
     private static int totalMessagesSent = 0;
@@ -38,7 +42,7 @@ public class Message {
 
     public String checkRecipientCell() {
         if (recipient.matches(SOUTH_AFRICAN_PHONE_PATTERN)) {
-            return "Cell phone number successfully captured.";
+            return RECIPIENT_CAPTURED;
         }
 
         return "Cell phone number is incorrectly formatted or does not contain an international code. Please correct the number and try again.";
@@ -55,7 +59,7 @@ public class Message {
 
         if (choice == 1) {
             totalMessagesSent++;
-            return "Message successfully sent.";
+            return SENT;
         }
 
         if (choice == 0) {
@@ -64,7 +68,7 @@ public class Message {
 
         if (choice == 3) {
             storeMessage();
-            return "Message successfully stored.";
+            return STORED;
         }
 
         return "Invalid option.";

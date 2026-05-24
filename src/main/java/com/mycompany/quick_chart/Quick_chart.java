@@ -92,7 +92,7 @@ public class Quick_chart {
             String phoneCheck = msg.checkRecipientCell();
             System.out.println(phoneCheck);
 
-            if (!phoneCheck.equals("Cell phone number successfully captured.")) {
+            if (!phoneCheck.equals(Message.RECIPIENT_CAPTURED)) {
                 System.out.println("Message rejected because the phone number is invalid.");
                 continue;
             }
@@ -100,7 +100,7 @@ public class Quick_chart {
             String sendResult = msg.sentMessage(scan);
             System.out.println(sendResult);
 
-            if (sendResult.equals("Message successfully sent.") || sendResult.equals("Message successfully stored.")) {
+            if (sendResult.equals(Message.SENT) || sendResult.equals(Message.STORED)) {
                 messages[i] = msg;
                 System.out.println("\n" + msg.printMessage());
             }
